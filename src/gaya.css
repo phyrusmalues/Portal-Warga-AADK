@@ -1103,7 +1103,56 @@ mark {
 /* Halaman utama */
 
 .muka {
+  position: relative;
   min-height: 100vh;
+  overflow-x: clip;
+  color: #f4f7fb;
+  background: #0b1c30;
+}
+
+.muka-latar {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 55% 42% at 88% 8%, rgb(234 179 8 / 0.28), transparent 58%),
+    radial-gradient(ellipse 48% 40% at 6% 92%, rgb(29 78 216 / 0.42), transparent 62%),
+    linear-gradient(165deg, #081624 0%, #0f2942 46%, #14365c 100%);
+}
+
+.muka-latar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgb(214 228 242 / 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(214 228 242 / 0.07) 1px, transparent 1px);
+  background-size: 42px 42px;
+  mask-image: linear-gradient(180deg, rgb(0 0 0 / 0.9), rgb(0 0 0 / 0.25));
+}
+
+.muka-latar::after {
+  content: "";
+  position: absolute;
+  inset: 18% auto auto 58%;
+  width: 280px;
+  height: 280px;
+  border: 1px solid rgb(234 179 8 / 0.28);
+  border-radius: 36px;
+  transform: rotate(18deg);
+  box-shadow: 0 0 0 28px rgb(29 78 216 / 0.08);
+}
+
+.muka .kepala,
+.muka .muka-isi {
+  position: relative;
+  z-index: 1;
+}
+
+.muka .kepala {
+  background: rgb(8 22 36 / 0.88);
+  border-bottom-color: rgb(234 179 8 / 0.38);
 }
 
 .jalur-muka {
@@ -1115,69 +1164,184 @@ mark {
 }
 
 .muka-isi {
-  padding-block: 48px 64px;
+  padding-block: clamp(36px, 7vh, 72px) 72px;
+}
+
+.muka-pengenalan {
+  max-width: 36rem;
 }
 
 .muka-isi h1 {
-  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.4rem);
+  color: #f8fafc;
+  font-size: clamp(2.15rem, 1.3rem + 2.6vw, 3.35rem);
   font-weight: 700;
-  line-height: 1.15;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
 }
 
 .muka-nota {
-  margin-top: 8px;
-  color: var(--teks-lembut);
+  margin-top: 12px;
+  color: #d5e2ef;
+  font-size: 1.0625rem;
+  letter-spacing: 0.01em;
 }
 
 .pilihan-senarai {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-  margin-top: 28px;
+  gap: 20px;
+  margin-top: 36px;
 }
 
 .pilihan {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
   gap: 18px;
-  min-height: 180px;
-  padding: 24px;
-  background: var(--panel);
-  border: 1px solid var(--garis);
-  border-radius: 18px;
+  min-height: 168px;
+  padding: 28px 26px;
+  overflow: hidden;
+  color: #0f2942;
+  background:
+    linear-gradient(180deg, #ffffff, #f4f7fb);
+  border: 1px solid rgb(255 255 255 / 0.7);
+  border-radius: 22px;
   text-decoration: none;
-  box-shadow: 0 1px 2px rgb(15 41 66 / 0.04);
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.7) inset,
+    0 18px 40px rgb(4 14 28 / 0.28);
+}
+
+.pilihan::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 5px;
+  background: linear-gradient(180deg, #eab308, #1d4ed8);
 }
 
 .pilihan:hover {
-  border-color: #94a3b8;
+  border-color: #eab308;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.8) inset,
+    0 22px 46px rgb(4 14 28 / 0.34);
+}
+
+.pilihan:focus-visible {
+  outline: 3px solid #eab308;
+  outline-offset: 4px;
 }
 
 .pilihan-ikon {
   display: grid;
   place-items: center;
-  width: 52px;
-  height: 52px;
-  background: var(--emas);
-  color: var(--navy);
-  border-radius: 14px;
-  font-size: 1.5rem;
+  width: 64px;
+  height: 64px;
+  background: #eab308;
+  color: #0f2942;
+  border-radius: 18px;
+  font-size: 1.7rem;
+  box-shadow: 0 8px 18px rgb(234 179 8 / 0.28);
 }
 
 .pilihan-tajuk {
-  font-size: 1.25rem;
+  font-size: clamp(1.2rem, 1rem + 0.6vw, 1.45rem);
   font-weight: 700;
-  line-height: 1.3;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.pilihan-arah {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: #1d4ed8;
+  border: 1px solid #d5e0ec;
+  border-radius: 999px;
+  font-size: 1.15rem;
+}
+
+:root[data-tema='dark'] .muka {
+  background: #07111c;
+}
+
+:root[data-tema='dark'] .muka-latar {
+  background:
+    radial-gradient(ellipse 55% 42% at 88% 8%, rgb(234 179 8 / 0.2), transparent 58%),
+    radial-gradient(ellipse 48% 40% at 6% 92%, rgb(29 78 216 / 0.32), transparent 62%),
+    linear-gradient(165deg, #050d16 0%, #0b1c30 50%, #102844 100%);
+}
+
+:root[data-tema='dark'] .muka .kepala {
+  background: rgb(5 13 22 / 0.92);
+}
+
+:root[data-tema='dark'] .pilihan {
+  color: #e8eef6;
+  background: linear-gradient(180deg, #16324c, #12263a);
+  border-color: #2d4d6c;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.06) inset,
+    0 18px 40px rgb(0 0 0 / 0.35);
+}
+
+:root[data-tema='dark'] .pilihan:hover {
+  border-color: #eab308;
+}
+
+:root[data-tema='dark'] .pilihan-arah {
+  color: #f0d56a;
+  border-color: #3d5d7a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pilihan {
+    transition:
+      transform 0.18s ease,
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+
+  .pilihan:hover,
+  .pilihan:focus-visible {
+    transform: translateY(-4px);
+  }
 }
 
 @media (max-width: 700px) {
+  .muka-pengenalan {
+    max-width: none;
+  }
+
+  .muka-isi h1 {
+    font-size: clamp(1.9rem, 1.2rem + 4vw, 2.3rem);
+  }
+
   .pilihan-senarai {
     grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-top: 28px;
   }
 
   .pilihan {
-    min-height: 140px;
+    min-height: 112px;
+    padding: 20px 18px 20px 20px;
+    border-radius: 18px;
+  }
+
+  .pilihan-ikon {
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    font-size: 1.4rem;
+  }
+
+  .muka-latar::after {
+    inset: auto -40px 8% auto;
+    width: 180px;
+    height: 180px;
   }
 }
 

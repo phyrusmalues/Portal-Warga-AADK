@@ -38,6 +38,7 @@
     <script type="module" src="/src/landing.ts"></script>
   </head>
   <body class="muka">
+    <div class="muka-latar" aria-hidden="true"></div>
     <a class="langkau" href="#pilihan">Langkau ke pilihan log masuk</a>
 
     <header class="kepala">
@@ -56,16 +57,20 @@
     </header>
 
     <main class="lebar muka-isi" id="pilihan">
-      <h1>Portal Warga AADK</h1>
-      <p class="muka-nota">Pilih satu pilihan untuk meneruskan.</p>
+      <div class="muka-pengenalan">
+        <h1>Portal Warga AADK</h1>
+        <p class="muka-nota">Pilih satu pilihan untuk meneruskan.</p>
+      </div>
       <div class="pilihan-senarai">
         <a class="pilihan" href="{{url:loginPentadbir}}">
           <span class="pilihan-ikon">{{ikon:shield-check}}</span>
           <span class="pilihan-tajuk">Login Pentadbir AADK</span>
+          <span class="pilihan-arah" aria-hidden="true">{{ikon:arrow-up-right}}</span>
         </a>
         <a class="pilihan" href="./warga/">
           <span class="pilihan-ikon">{{ikon:users}}</span>
           <span class="pilihan-tajuk">Login Warga AADK</span>
+          <span class="pilihan-arah" aria-hidden="true">{{ikon:arrow-up-right}}</span>
         </a>
       </div>
     </main>
