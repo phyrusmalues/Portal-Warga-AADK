@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portal Warga AADK | Agensi Antidadah Kebangsaan</title>
+    <meta
+      name="description"
+      content="Pilih Login Pentadbir AADK atau Login Warga AADK."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ms_MY" />
+    <meta property="og:title" content="Portal Warga AADK" />
+    <meta
+      property="og:description"
+      content="Pusat capaian pantas bagi perkhidmatan dalam talian, muat turun, serta kelab dan persatuan warga kerja AADK."
+    />
+    <meta property="og:image" content="https://portal-warga-aadk.apps.grok.bot/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Portal Warga AADK pada halaman utama navy dengan grid halus dan dua kad pilihan" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="data:," />
+    <script>
+      // Sebelum paparan pertama, supaya mod gelap tidak berkelip putih.
+      ;(function () {
+        var tema
+        try {
+          tema = localStorage.getItem('aadk_theme')
+        } catch (e) {}
+        if (tema !== 'dark' && tema !== 'light') {
+          tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.dataset.tema = tema
+      })()
+    </script>
+    <script type="module" src="/src/landing.ts"></script>
+  </head>
+  <body class="muka">
+    <div class="muka-latar" aria-hidden="true"></div>
+    <a class="langkau" href="#pilihan">Langkau ke pilihan log masuk</a>
+
+    <header class="kepala">
+      <div class="lebar jalur jalur-muka">
+        <p class="jenama">
+          <span class="lambang">{{ikon:shield-check}}</span>
+          <span>
+            <strong>Portal Warga <span class="emas">AADK</span></strong>
+            <small>Agensi Antidadah Kebangsaan</small>
+          </span>
+        </p>
+        <button id="tema" class="tema" type="button" aria-label="Tukar ke mod gelap">
+          {{ikon:sun}}{{ikon:moon}}
+        </button>
+      </div>
+    </header>
+
+    <main class="lebar muka-isi" id="pilihan">
+      <div class="muka-pengenalan">
+        <h1>Portal Warga AADK</h1>
+        <p class="muka-nota">Pilih satu pilihan untuk meneruskan.</p>
+      </div>
+      <div class="pilihan-senarai">
+        <a class="pilihan" href="{{url:loginPentadbir}}">
+          <span class="pilihan-ikon">{{ikon:shield-check}}</span>
+          <span class="pilihan-tajuk">Login Pentadbir AADK</span>
+          <span class="pilihan-arah" aria-hidden="true">{{ikon:arrow-up-right}}</span>
+        </a>
+        <a class="pilihan" href="./warga/">
+          <span class="pilihan-ikon">{{ikon:users}}</span>
+          <span class="pilihan-tajuk">Login Warga AADK</span>
+          <span class="pilihan-arah" aria-hidden="true">{{ikon:arrow-up-right}}</span>
+        </a>
+      </div>
+    </main>
+  </body>
+</html>
