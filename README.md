@@ -16,7 +16,8 @@ Untuk menambah pautan, salin satu blok ke dalam senarai `pautan` bagi kategori y
   "tajuk": "Contoh Sistem",
   "keterangan": "Satu ayat ringkas tentang kegunaan sistem.",
   "url": "https://contoh.aadk.gov.my/",
-  "ikon": "file-text"
+  "ikon": "file-text",
+  "warna": "teal"
 }
 ```
 
@@ -26,15 +27,16 @@ Untuk menambah pautan, salin satu blok ke dalam senarai `pautan` bagi kategori y
 | `tajuk`, `keterangan` | Teks yang dipaparkan dan digunakan oleh carian. |
 | `url` | Alamat penuh bermula dengan `https://`. |
 | `ikon` | Nama ikon daripada [lucide.dev/icons](https://lucide.dev/icons). |
+| `warna` | Warna ikon kad: `blue`, `indigo`, `sky`, `violet`, `emerald`, `cyan`, `teal`, `slate`, `rose` atau `amber`. |
 
 Perkara lain dalam fail yang sama:
 
 - `labelButang` menetapkan teks butang bagi setiap kategori, contohnya "Buka Sistem" atau "Lihat Dokumen".
 - `pautanTetap` menyimpan pautan di kepala halaman, kad PTKP dan kaki halaman.
 
-Saiz jubin mengikut turutan dalam fail. Pautan pertama bagi setiap kategori mendapat jubin paling besar, jadi letakkan pautan yang paling kerap digunakan di atas. Susunan jubin sentiasa penuh tanpa ruang kosong, tidak kira berapa banyak pautan yang ada.
+Kad dipaparkan mengikut turutan dalam fail, tiga sebaris pada skrin lebar.
 
-Jumlah pautan dikira secara automatik. Selepas mengubah fail, jalankan `npm run build`. Binaan akan berhenti dengan mesej ralat jika ada `id` berulang, medan kosong, `url` tidak sah atau ikon yang tidak wujud.
+Jumlah pautan dikira secara automatik. Selepas mengubah fail, jalankan `npm run build`. Binaan akan berhenti dengan mesej ralat jika ada `id` berulang, medan kosong, `url` tidak sah, ikon yang tidak wujud atau warna yang tidak dikenali.
 
 ## Arahan
 
@@ -73,12 +75,10 @@ Portal ini telah diuji dalam iframe terhad, tetapi belum diuji dalam Google Site
 | `index.html` | Rangka halaman dan teks tetap |
 | `public/og.jpg` | Imej pratonton apabila pautan portal dikongsi |
 | `src/gaya.css` | Reka bentuk, warna dan mod gelap |
-| `src/susun.ts` | Saiz jubin bento, digunakan semasa binaan dan semasa menapis |
-| `src/songket.svg` | Jalur songket pada jubin alu-aluan |
-| `src/archivo-portal.woff2` | Fon Archivo, dihadkan kepada aksara yang portal guna |
+| `src/inter-400.woff2` dan tiga fail Inter yang lain | Fon Inter, dihadkan kepada aksara yang portal guna |
 | `src/main.ts` | Carian, tab, kegemaran, tema dan jam |
 | `src/storan.ts` | `localStorage` dengan sandaran apabila disekat |
 | `build/direktori.ts` | Menyemak data dan menjana senarai pautan semasa binaan |
 | `tests/portal.spec.ts` | Ujian pelayar untuk desktop dan mudah alih |
 
-Fon Archivo dilesenkan di bawah SIL OFL 1.1 dan ikon Lucide di bawah ISC.
+Fon Inter dilesenkan di bawah SIL OFL 1.1 dan ikon Lucide di bawah ISC.

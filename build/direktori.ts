@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import type { Plugin } from 'vite'
-import { saizTajuk, susunLebar, susunSederhana } from '../src/susun.ts'
+const WARNA = new Set(['blue', 'indigo', 'sky', 'violet', 'emerald', 'cyan', 'teal', 'slate', 'rose', 'amber'])
 
 interface Pautan {
   id: string
@@ -9,6 +9,7 @@ interface Pautan {
   keterangan: string
   url: string
   ikon: string
+  warna: string
 }
 
 interface Kategori {
@@ -66,7 +67,8 @@ function semak(data: Data): void {
     semakMedan(`Kategori "${k.id}"`, k, ['id', 'tajuk', 'keterangan', 'ikon', 'labelButang'])
     for (const p of k.pautan) {
       const nama = `Pautan "${p.id ?? p.tajuk}"`
-      semakMedan(nama, p, ['id', 'tajuk', 'keterangan', 'url', 'ikon'])
+      semakMedan(nama, p, ['id', 'tajuk', 'keterangan', 'url', 'ikon', 'warna'])
+      if (p.warna && !WARNA.has(p.warna)) ralat.push(`${nama}: warna "${p.warna}" tidak dikenali`)
       semakUrl(nama, p.url)
       if (idDigunakan.has(p.id)) ralat.push(`${nama}: id digunakan lebih daripada sekali`)
       idDigunakan.add(p.id)
@@ -78,33 +80,25 @@ function semak(data: Data): void {
 
 const LUAR = 'target="_blank" rel="noopener noreferrer"'
 
-const baris = (p: Pautan, k: Kategori, i: number, n: number) => {
-  const [l, lb] = susunLebar(n)[i]
-  const [s, sb] = susunSederhana(n)[i]
-  return `
-<li class="baris" data-pautan="${esc(p.id)}" data-lb="${lb}" data-sb="${sb}" style="--l:${l};--lb:${lb};--s:${s};--sb:${sb}">
-  <div class="baris-kepala">
-    ${ikon(p.ikon)}
-    <h3><a href="${esc(p.url)}" ${LUAR}><span data-teks>${esc(p.tajuk)}</span><span class="sr">, ${esc(k.labelButang)} (tab baharu)</span></a></h3>
-  </div>
+const baris = (p: Pautan, k: Kategori) => `
+<li class="baris" data-pautan="${esc(p.id)}" data-warna="${esc(p.warna)}">
+  <span class="ikon-kotak">${ikon(p.ikon)}</span>
+  <h3><a href="${esc(p.url)}" ${LUAR}><span data-teks>${esc(p.tajuk)}</span><span class="sr">, ${esc(k.labelButang)} (tab baharu)</span></a></h3>
   <p data-teks>${esc(p.keterangan)}</p>
-  <div class="baris-kaki">
-    <span class="tindakan" aria-hidden="true">${esc(k.labelButang)} ${ikon('arrow-up-right')}</span>
-    <button class="bintang" type="button" aria-pressed="false" aria-label="Kegemaran: ${esc(p.tajuk)}" title="Simpan ke Akses Pantas">${ikon('star')}</button>
-  </div>
+  <span class="tindakan" aria-hidden="true">${esc(k.labelButang)} ${ikon('arrow-up-right')}</span>
+  <button class="bintang" type="button" aria-pressed="false" aria-label="Kegemaran: ${esc(p.tajuk)}" title="Simpan ke Akses Pantas">${ikon('star')}</button>
 </li>`
-}
 
 const bahagian = (k: Kategori) => `
 <section class="kategori" data-kategori="${esc(k.id)}" aria-labelledby="tajuk-${esc(k.id)}">
-  <header class="kategori-kepala" style="--lb:${saizTajuk(k.pautan.length)[1]}">
-    ${ikon(k.ikon)}
+  <header class="kategori-kepala">
+    <span class="ikon-kotak">${ikon(k.ikon)}</span>
     <div>
       <h2 id="tajuk-${esc(k.id)}">${esc(k.tajuk)}</h2>
       <p>${esc(k.keterangan)}</p>
     </div>
   </header>
-  <ul class="senarai" role="list">${k.pautan.map((p, i) => baris(p, k, i, k.pautan.length)).join('')}</ul>
+  <ul class="senarai" role="list">${k.pautan.map((p) => baris(p, k)).join('')}</ul>
 </section>`
 
 const tab = (id: string, tajuk: string, bilangan: number, dipilih = false) => `

@@ -13,7 +13,6 @@
     "test": "npm run build && playwright test"
   },
   "devDependencies": {
-    "@fontsource-variable/archivo": "^6.0.2",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "lucide-static": "^1.97.0",

@@ -1,6 +1,5 @@
 import './gaya.css'
 import { baca, simpan, storanKekal } from './storan.ts'
-import { saizTajuk, susunLebar, susunSederhana } from './susun.ts'
 
 const KUNCI_KEGEMARAN = 'aadk_portal_favorites'
 const KUNCI_TEMA = 'aadk_theme'
@@ -57,20 +56,6 @@ function serlah(elemen: HTMLElement, asal: string, kata: string[]): void {
   )
 }
 
-/** Susun semula jubin yang masih kelihatan supaya setiap kategori kekal segi empat penuh. */
-function susun(kategori: HTMLElement): void {
-  const jubin = [...kategori.querySelectorAll<HTMLElement>('.baris:not([hidden])')]
-  const lebar = susunLebar(jubin.length)
-  const sederhana = susunSederhana(jubin.length)
-  kategori.querySelector<HTMLElement>('.kategori-kepala')!.style.setProperty('--lb', String(saizTajuk(jubin.length)[1]))
-  jubin.forEach((j, i) => {
-    const nilai = { '--l': lebar[i][0], '--lb': lebar[i][1], '--s': sederhana[i][0], '--sb': sederhana[i][1] }
-    for (const [nama, n] of Object.entries(nilai)) j.style.setProperty(nama, String(n))
-    j.dataset.lb = String(lebar[i][1])
-    j.dataset.sb = String(sederhana[i][1])
-  })
-}
-
 function papar(): void {
   const pertanyaan = carian.value.trim()
   const kata = pertanyaan.toLowerCase().split(/\s+/).filter(Boolean)
@@ -90,7 +75,6 @@ function papar(): void {
   for (const b of bahagian) {
     const id = b.dataset.kategori!
     b.hidden = !bilangan[id] || (tabAktif !== 'semua' && tabAktif !== id)
-    if (!b.hidden) susun(b)
   }
 
   for (const t of tab) {
@@ -247,7 +231,10 @@ function paparKegemaran(): void {
       const nota = document.createElement('span')
       nota.className = 'sr'
       nota.textContent = ' (tab baharu)'
-      pautan.append(b.elemen.querySelector('.ikon')!.cloneNode(true), tajuk, nota)
+      const kotak = document.createElement('span')
+      kotak.className = 'ikon-kotak'
+      kotak.append(b.elemen.querySelector('.ikon')!.cloneNode(true))
+      pautan.append(kotak, tajuk, nota)
       const buang = document.createElement('button')
       buang.type = 'button'
       buang.className = 'bintang'
