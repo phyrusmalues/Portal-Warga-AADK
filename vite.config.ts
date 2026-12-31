@@ -5,4 +5,5 @@ import { direktori } from './build/direktori.ts'
 export default defineConfig({
   base: './',
   plugins: [direktori(), viteSingleFile()],
+  build: { emptyOutDir: true },
 })

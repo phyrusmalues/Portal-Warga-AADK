@@ -2,7 +2,9 @@
 
 Papan pemuka pautan untuk warga kerja Agensi Antidadah Kebangsaan: carian, kategori, pautan kegemaran dan mod gelap.
 
-Hasil binaan ialah **satu fail HTML** (`dist/index.html`). Gaya, skrip, fon dan ikon semuanya ada di dalam fail itu, jadi tiada apa-apa dimuat turun dari CDN.
+Hasil binaan ialah dua fail HTML yang berdiri sendiri: halaman utama `dist/index.html` dan papan pemuka `dist/warga/index.html`. Gaya, skrip, fon dan ikon ada di dalam setiap fail, jadi tiada apa-apa dimuat turun dari CDN.
+
+Halaman utama mempunyai dua pilihan. **Login Pentadbir AADK** membuka `https://www.aadk.gov.my/wp-login.php` dalam tab yang sama. **Login Warga AADK** membuka papan pemuka. Pautan **Halaman Utama** pada papan pemuka kembali ke halaman utama.
 
 ## Menambah atau mengubah pautan
 
@@ -32,7 +34,7 @@ Untuk menambah pautan, salin satu blok ke dalam senarai `pautan` bagi kategori y
 Perkara lain dalam fail yang sama:
 
 - `labelButang` menetapkan teks butang bagi setiap kategori, contohnya "Buka Sistem" atau "Lihat Dokumen".
-- `pautanTetap` menyimpan pautan di kepala halaman, kad PTKP dan kaki halaman.
+- `pautanTetap` menyimpan pautan log masuk pentadbir, kepala halaman, kad PTKP dan kaki halaman.
 
 Kad dipaparkan mengikut turutan dalam fail, tiga sebaris pada skrin lebar.
 
@@ -45,7 +47,7 @@ Memerlukan Node.js 22.12 atau lebih baharu.
 ```bash
 npm install
 npm run dev      # pelayan pembangunan
-npm run build    # hasilkan dist/index.html
+npm run build    # hasilkan dist/index.html dan dist/warga/index.html
 npm run preview  # lihat hasil binaan
 npm test         # bina dan uji dalam pelayar
 ```
@@ -56,8 +58,8 @@ Sebelum ujian pertama, jalankan `npx playwright install chromium`.
 
 Terdapat dua cara:
 
-1. Hoskan `dist/index.html` di pelayan web yang membenarkan iframe, kemudian benamkan alamatnya melalui **Embed > By URL**.
-2. Tampal kandungan `dist/index.html` melalui **Embed > Embed code**.
+1. Hoskan folder `dist` di pelayan web yang membenarkan iframe, kemudian benamkan alamat halaman utama melalui **Embed > By URL**.
+2. Tampal kandungan fail HTML melalui **Embed > Embed code**. Halaman papan pemuka perlu dihoskan bersama halaman utama, kerana pilihan Login Warga AADK membuka `warga/`.
 
 Aplikasi yang diterbitkan melalui Grok Build tidak boleh dipaparkan dalam iframe di laman lain. Untuk versi itu, letakkan pautan atau butang biasa di Google Sites.
 
@@ -65,14 +67,16 @@ Portal ini telah diuji dalam iframe terhad, tetapi belum diuji dalam Google Site
 
 ## Imej pratonton pautan
 
-`og:image` dalam `index.html` menggunakan alamat penuh `https://portal-warga-aadk.apps.grok.bot/og.jpg`. Tukar alamat ini jika portal dipindahkan ke domain lain.
+`og:image` dalam `index.html` dan `warga/index.html` menggunakan alamat penuh `https://portal-warga-aadk.apps.grok.bot/og.jpg`. Tukar alamat ini jika portal dipindahkan ke domain lain.
 
 ## Struktur
 
 | Fail | Kegunaan |
 |---|---|
 | `src/pautan.json` | Data pautan dan kategori |
-| `index.html` | Rangka halaman dan teks tetap |
+| `index.html` | Halaman utama dengan dua pilihan log masuk |
+| `warga/index.html` | Rangka papan pemuka dan teks tetap |
+| `src/landing.ts` | Mod gelap pada halaman utama |
 | `public/og.jpg` | Imej pratonton apabila pautan portal dikongsi |
 | `src/gaya.css` | Reka bentuk, warna dan mod gelap |
 | `src/inter-400.woff2` dan tiga fail Inter yang lain | Fon Inter, dihadkan kepada aksara yang portal guna |

@@ -1,5 +1,6 @@
 {
   "pautanTetap": {
+    "loginPentadbir": "https://www.aadk.gov.my/wp-login.php",
     "dashboardRasmi": "https://www.aadk.gov.my/dashboard-warga-aadk/",
     "repositoriPtkp": "https://www.aadk.gov.my/repositori-perintah-tetap-ketua-pengarah/",
     "portalRasmi": "https://www.aadk.gov.my/"

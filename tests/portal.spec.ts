@@ -19,13 +19,14 @@ const status = (page: Page) => page.locator('#status')
 const bintang = (page: Page, p: Pautan) =>
   page.locator(`[data-pautan="${p.id}"]`).getByRole('button', { name: `Kegemaran: ${p.tajuk}` })
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, info) => {
+  if (info.titlePath[0] === 'halaman utama') return
   const ralat: string[] = []
   page.on('pageerror', (e) => ralat.push(e.message))
   page.on('request', (r) => {
     if (!/^(http:\/\/localhost|data:|about:|blob:)/.test(r.url())) ralat.push(`Permintaan luar: ${r.url()}`)
   })
-  await page.goto('/')
+  await page.goto('/warga/')
   await expect(page.locator('#masa')).not.toBeEmpty()
   expect(ralat).toEqual([])
 })
@@ -165,7 +166,7 @@ test('jam menggunakan format 12 jam dan nama Melayu', async ({ page }) => {
 
 test('berfungsi dalam iframe dengan localStorage disekat', async ({ page }) => {
   await page.setContent(
-    '<iframe sandbox="allow-scripts allow-popups" src="http://localhost:4173/" style="width:100%;height:700px;border:0"></iframe>',
+    '<iframe sandbox="allow-scripts allow-popups" src="http://localhost:4173/warga/" style="width:100%;height:700px;border:0"></iframe>',
   )
   const bingkai = page.frameLocator('iframe')
   await expect(bingkai.locator('#masa')).not.toBeEmpty()
@@ -195,4 +196,49 @@ test('kad kekal dalam grid tiga lajur di desktop dan satu lajur di telefon', asy
   expect(await lajur()).toBe(isMobile ? 1 : 3)
   await page.getByRole('searchbox').fill('sistem')
   expect(await lajur()).toBe(isMobile ? 1 : 3)
+})
+
+test.describe('halaman utama', () => {
+  test.beforeEach(async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByRole('link', { name: 'Login Warga AADK' })).toBeVisible()
+  })
+
+  test('membuka papan pemuka dan boleh kembali ke halaman utama', async ({ page }) => {
+    const pentadbir = page.getByRole('link', { name: 'Login Pentadbir AADK' })
+    await expect(pentadbir).toHaveAttribute('href', 'https://www.aadk.gov.my/wp-login.php')
+    await expect(pentadbir).not.toHaveAttribute('target', '_blank')
+
+    await page.getByRole('link', { name: 'Login Warga AADK' }).click()
+    await expect(page).toHaveURL(/\/warga\/$/)
+    await expect(page.locator('#masa')).not.toBeEmpty()
+    await expect(page.locator('[data-pautan]')).toHaveCount(semua.length)
+
+    await page.getByRole('link', { name: 'Halaman Utama' }).click()
+    await expect(page).toHaveURL(/\/$/)
+    await expect(page.getByRole('link', { name: 'Login Pentadbir AADK' })).toBeVisible()
+  })
+
+  test('pilihan log masuk boleh dicapai dengan papan kekunci', async ({ page, isMobile }) => {
+    test.skip(isMobile)
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('link', { name: 'Langkau ke pilihan log masuk' })).toBeFocused()
+    await page.keyboard.press('Enter')
+    await page.getByRole('link', { name: 'Login Pentadbir AADK' }).focus()
+    await expect(page.getByRole('link', { name: 'Login Pentadbir AADK' })).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('link', { name: 'Login Warga AADK' })).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page).toHaveURL(/\/warga\/$/)
+    await page.getByRole('link', { name: 'Halaman Utama' }).focus()
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('heading', { name: 'Portal Warga AADK' })).toBeVisible()
+  })
+
+  test('tiada limpahan mendatar pada halaman utama', async ({ page }) => {
+    for (const width of [320, 390, 768, 1366]) {
+      await page.setViewportSize({ width, height: 800 })
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+    }
+  })
 })
