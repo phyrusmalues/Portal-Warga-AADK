@@ -74,7 +74,8 @@ Portal ini telah diuji dalam iframe terhad, tetapi belum diuji dalam Google Site
 | `public/og.jpg` | Imej pratonton apabila pautan portal dikongsi |
 | `src/gaya.css` | Reka bentuk, warna dan mod gelap |
 | `src/susun.ts` | Saiz jubin bento, digunakan semasa binaan dan semasa menapis |
-| `src/songket.svg`, `src/bintang-songket.svg` | Corak songket hiasan |
+| `src/songket.svg` | Jalur songket pada jubin alu-aluan |
+| `src/archivo-portal.woff2` | Fon Archivo, dihadkan kepada aksara yang portal guna |
 | `src/main.ts` | Carian, tab, kegemaran, tema dan jam |
 | `src/storan.ts` | `localStorage` dengan sandaran apabila disekat |
 | `build/direktori.ts` | Menyemak data dan menjana senarai pautan semasa binaan |

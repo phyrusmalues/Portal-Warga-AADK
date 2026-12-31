@@ -43,7 +43,7 @@ let tabAktif = 'semua'
 
 function serlah(elemen: HTMLElement, asal: string, kata: string[]): void {
   if (!kata.length) {
-    elemen.textContent = asal
+    if (elemen.childNodes.length !== 1 || elemen.textContent !== asal) elemen.textContent = asal
     return
   }
   const corak = kata.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')
