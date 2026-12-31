@@ -32,6 +32,8 @@ Perkara lain dalam fail yang sama:
 - `labelButang` menetapkan teks butang bagi setiap kategori, contohnya "Buka Sistem" atau "Lihat Dokumen".
 - `pautanTetap` menyimpan pautan di kepala halaman, kad PTKP dan kaki halaman.
 
+Saiz jubin mengikut turutan dalam fail. Pautan pertama bagi setiap kategori mendapat jubin paling besar, jadi letakkan pautan yang paling kerap digunakan di atas. Susunan jubin sentiasa penuh tanpa ruang kosong, tidak kira berapa banyak pautan yang ada.
+
 Jumlah pautan dikira secara automatik. Selepas mengubah fail, jalankan `npm run build`. Binaan akan berhenti dengan mesej ralat jika ada `id` berulang, medan kosong, `url` tidak sah atau ikon yang tidak wujud.
 
 ## Arahan
@@ -59,6 +61,10 @@ Aplikasi yang diterbitkan melalui Grok Build tidak boleh dipaparkan dalam iframe
 
 Portal ini telah diuji dalam iframe terhad, tetapi belum diuji dalam Google Sites sendiri. Jika pelayar menyekat `localStorage` di dalam iframe, semua fungsi masih berjalan, tetapi pautan kegemaran dan pilihan tema hilang apabila halaman ditutup. Portal akan memaklumkan perkara ini di bahagian Akses Pantas.
 
+## Imej pratonton pautan
+
+`og:image` dalam `index.html` menggunakan alamat penuh `https://portal-warga-aadk.apps.grok.bot/og.jpg`. Tukar alamat ini jika portal dipindahkan ke domain lain.
+
 ## Struktur
 
 | Fail | Kegunaan |
@@ -67,6 +73,8 @@ Portal ini telah diuji dalam iframe terhad, tetapi belum diuji dalam Google Site
 | `index.html` | Rangka halaman dan teks tetap |
 | `public/og.jpg` | Imej pratonton apabila pautan portal dikongsi |
 | `src/gaya.css` | Reka bentuk, warna dan mod gelap |
+| `src/susun.ts` | Saiz jubin bento, digunakan semasa binaan dan semasa menapis |
+| `src/songket.svg`, `src/bintang-songket.svg` | Corak songket hiasan |
 | `src/main.ts` | Carian, tab, kegemaran, tema dan jam |
 | `src/storan.ts` | `localStorage` dengan sandaran apabila disekat |
 | `build/direktori.ts` | Menyemak data dan menjana senarai pautan semasa binaan |

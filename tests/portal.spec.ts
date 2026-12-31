@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { expect, test, type Page } from '@playwright/test'
+import { LAJUR_LEBAR, LAJUR_SEDERHANA, saizTajuk, susunLebar, susunSederhana, type Saiz } from '../src/susun.ts'
 
 interface Pautan {
   id: string
@@ -179,8 +180,71 @@ test('berfungsi dalam iframe dengan localStorage disekat', async ({ page }) => {
 })
 
 test('tiada limpahan mendatar', async ({ page }) => {
-  for (const width of [320, 390, 768, 1000, 1366]) {
+  for (const width of [320, 390, 699, 700, 768, 1000, 1079, 1080, 1366, 1920]) {
     await page.setViewportSize({ width, height: 800 })
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
+  }
+})
+
+/** Letak jubin seperti grid CSS tanpa "dense", kemudian kira sel yang kosong. */
+function lubang(jubin: Saiz[], lajur: number): number {
+  const sel = new Set<string>()
+  let [x, y] = [0, 0]
+  for (const [l, b] of jubin) {
+    const muat = () => {
+      if (x + l > lajur) return false
+      for (let i = 0; i < l; i++) for (let j = 0; j < b; j++) if (sel.has(`${x + i},${y + j}`)) return false
+      return true
+    }
+    while (!muat()) if (++x >= lajur) [x, y] = [0, y + 1]
+    for (let i = 0; i < l; i++) for (let j = 0; j < b; j++) sel.add(`${x + i},${y + j}`)
+  }
+  const tinggi = Math.max(...[...sel].map((s) => Number(s.split(',')[1]))) + 1
+  return lajur * tinggi - sel.size
+}
+
+test('susunan bento mengisi grid bagi sebarang bilangan pautan', () => {
+  for (let n = 1; n <= 40; n++) {
+    expect(susunLebar(n)).toHaveLength(n)
+    expect(susunSederhana(n)).toHaveLength(n)
+    expect(lubang([saizTajuk(n), ...susunLebar(n)], LAJUR_LEBAR), `lebar, ${n} pautan`).toBe(0)
+    expect(lubang(susunSederhana(n), LAJUR_SEDERHANA), `sederhana, ${n} pautan`).toBe(0)
+  }
+})
+
+test('jubin kekal bercampur saiz dan tanpa lubang semasa menapis', async ({ page }) => {
+  const kosong = () =>
+    page.locator('.kategori:visible').evaluateAll((semuaKategori) =>
+      semuaKategori.map((k) => {
+        const jurang = parseFloat(getComputedStyle(k).rowGap)
+        const luas = (e: Element) => {
+          const r = e.getBoundingClientRect()
+          return (r.width + jurang) * (r.height + jurang)
+        }
+        const jubin = [...k.querySelectorAll('.kategori-kepala, .baris:not([hidden])')]
+        return Math.abs(1 - jubin.reduce((n, j) => n + luas(j), 0) / luas(k))
+      }),
+    )
+  for (const width of [390, 820, 1100, 1366]) {
+    await page.setViewportSize({ width, height: 900 })
+    for (const kata of ['', 'sistem', 'aadk', 'aduan', 'dokumen', 'pengurusan', 'hrmis', 'kelab', 'a']) {
+      await page.getByRole('searchbox').fill(kata)
+      for (const beza of await kosong()) expect(beza, `${width}px, "${kata}"`).toBeLessThan(0.005)
+    }
+    await page.getByRole('searchbox').fill('')
+  }
+  const lebar = await page.locator('.baris:visible').evaluateAll((b) => new Set(b.map((x) => Math.round(x.clientWidth))).size)
+  expect(lebar).toBeGreaterThanOrEqual(4)
+})
+
+test('permukaan legap apabila pengguna meminta kontras lebih tinggi', async ({ page }) => {
+  await page.emulateMedia({ contrast: 'more', reducedMotion: 'reduce' })
+  for (const pemilih of ['.aluan', '.ptkp', '.palang', '.baris', '.kategori-kepala']) {
+    const gaya = await page.locator(pemilih).first().evaluate((e) => {
+      const g = getComputedStyle(e)
+      return [g.backgroundColor, g.backdropFilter]
+    })
+    expect(gaya[0], pemilih).toMatch(/^rgb\(/)
+    expect(gaya[1], pemilih).toBe('none')
   }
 })

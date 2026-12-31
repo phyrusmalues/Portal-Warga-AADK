@@ -15,11 +15,11 @@
       property="og:description"
       content="Pusat capaian pantas bagi perkhidmatan dalam talian, muat turun, serta kelab dan persatuan warga kerja AADK."
     />
-    <meta property="og:image" content="/og.jpg" vite-ignore />
+    <meta property="og:image" content="https://portal-warga-aadk.apps.grok.bot/og.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Portal Warga AADK dengan jalur corak songket emas" />
+    <meta property="og:image:alt" content="Portal Warga AADK pada jubin kaca, dengan jubin emas dan corak songket" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="data:," />
     <script>
@@ -40,8 +40,12 @@
   <body>
     <a class="langkau" href="#direktori">Langkau ke senarai pautan</a>
 
-    <header class="kepala">
-      <div class="lebar jalur">
+    <div class="latar" aria-hidden="true"></div>
+
+    <header class="kepala lebar">
+      <div class="corak" aria-hidden="true"></div>
+
+      <section class="jubin aluan" aria-labelledby="tajuk-aluan">
         <a class="jenama" href="{{url:dashboardRasmi}}" target="_blank" rel="noopener noreferrer">
           <span class="lambang">{{ikon:shield-check}}</span>
           <span>
@@ -50,73 +54,71 @@
           </span>
           <span class="sr">(tab baharu)</span>
         </a>
-        <div class="jam">
-          <time id="masa"></time>
-          <span id="tarikh"></span>
-        </div>
-        <a class="rasmi" href="{{url:dashboardRasmi}}" target="_blank" rel="noopener noreferrer">
-          Dashboard Rasmi {{ikon:arrow-up-right}}<span class="sr">(tab baharu)</span>
-        </a>
+        <h1 id="tajuk-aluan">Selamat Datang ke Portal Warga AADK</h1>
+        <p class="huraian">
+          Pusat capaian pantas bagi semua perkhidmatan dalam talian, repositori pekeliling, borang
+          muat turun, serta kelab dan persatuan bagi seluruh warga kerja Agensi Antidadah
+          Kebangsaan.
+        </p>
+        <ul class="fakta">
+          <li>{{ikon:users}}Akses Sehenti Kakitangan AADK</li>
+          <li>{{ikon:layers}}{{jumlah}} Pautan Aktif</li>
+          <li>{{ikon:star}}Sokongan Kegemaran</li>
+        </ul>
+        <div class="songket" aria-hidden="true"></div>
+      </section>
+
+      <div class="jubin jam">
+        <time id="masa"></time>
+        <span id="tarikh"></span>
+      </div>
+
+      <a class="jubin rasmi" href="{{url:dashboardRasmi}}" target="_blank" rel="noopener noreferrer">
+        <span>Dashboard Rasmi</span> {{ikon:arrow-up-right}}<span class="sr">(tab baharu)</span>
+      </a>
+
+      <div class="jubin tema-jubin">
         <button id="tema" class="tema" type="button" aria-label="Tukar ke mod gelap">
-          {{ikon:sun}}{{ikon:moon}}
+          <span class="tombol">{{ikon:sun}}{{ikon:moon}}</span>
         </button>
       </div>
 
-      <div class="lebar pengenalan">
-        <div>
-          <h1>Selamat Datang ke Portal Warga AADK</h1>
-          <p class="huraian">
-            Pusat capaian pantas bagi semua perkhidmatan dalam talian, repositori pekeliling, borang
-            muat turun, serta kelab dan persatuan bagi seluruh warga kerja Agensi Antidadah
-            Kebangsaan.
-          </p>
-          <ul class="fakta">
-            <li>{{ikon:users}}Akses Sehenti Kakitangan AADK</li>
-            <li>{{ikon:layers}}{{jumlah}} Pautan Aktif</li>
-            <li>{{ikon:star}}Sokongan Kegemaran</li>
-          </ul>
-        </div>
-
-        <section class="ptkp" aria-labelledby="tajuk-ptkp">
-          <p class="ptkp-label">Pilihan Utama</p>
-          <h2 id="tajuk-ptkp">Repositori Perintah Tetap Ketua Pengarah (PTKP)</h2>
-          <p>
-            Rujukan rasmi arahan, perintah tetap, dan prosedur operasi standard (SOP) yang
-            dikeluarkan oleh Ketua Pengarah AADK.
-          </p>
-          <a href="{{url:repositoriPtkp}}" target="_blank" rel="noopener noreferrer">
-            Buka Repositori PTKP {{ikon:arrow-up-right}}<span class="sr">(tab baharu)</span>
-          </a>
-        </section>
-      </div>
-      <div class="songket" aria-hidden="true"></div>
+      <section class="jubin ptkp" aria-labelledby="tajuk-ptkp">
+        <p class="ptkp-label">Pilihan Utama</p>
+        <h2 id="tajuk-ptkp">Repositori Perintah Tetap Ketua Pengarah (PTKP)</h2>
+        <p>
+          Rujukan rasmi arahan, perintah tetap, dan prosedur operasi standard (SOP) yang
+          dikeluarkan oleh Ketua Pengarah AADK.
+        </p>
+        <a href="{{url:repositoriPtkp}}" target="_blank" rel="noopener noreferrer">
+          Buka Repositori PTKP {{ikon:arrow-up-right}}<span class="sr">(tab baharu)</span>
+        </a>
+      </section>
     </header>
 
-    <main>
-      <div class="palang" id="palang">
-        <div class="lebar palang-isi">
-          <div class="carian" role="search">
-            {{ikon:search}}
-            <input
-              id="carian"
-              type="search"
-              placeholder="Cari sistem, borang, atau pautan..."
-              aria-label="Cari sistem, borang, atau pautan"
-              aria-describedby="status"
-              autocomplete="off"
-              spellcheck="false"
-              enterkeyhint="search"
-            />
-            <kbd aria-hidden="true" title="Tekan / untuk mula mencari">/</kbd>
-            <button id="padam-carian" type="button" aria-label="Padam carian" title="Padam carian" hidden>
-              {{ikon:x}}
-            </button>
-          </div>
-          <div class="tab-senarai" role="tablist" aria-label="Kategori pautan">{{tab}}</div>
+    <main class="lebar">
+      <div class="jubin palang" id="palang">
+        <div class="carian" role="search">
+          {{ikon:search}}
+          <input
+            id="carian"
+            type="search"
+            placeholder="Cari sistem, borang, atau pautan..."
+            aria-label="Cari sistem, borang, atau pautan"
+            aria-describedby="status"
+            autocomplete="off"
+            spellcheck="false"
+            enterkeyhint="search"
+          />
+          <kbd aria-hidden="true" title="Tekan / untuk mula mencari">/</kbd>
+          <button id="padam-carian" type="button" aria-label="Padam carian" title="Padam carian" hidden>
+            {{ikon:x}}
+          </button>
         </div>
+        <div class="tab-senarai" role="tablist" aria-label="Kategori pautan">{{tab}}</div>
       </div>
 
-      <div class="lebar" id="direktori" role="tabpanel" aria-labelledby="tab-semua" tabindex="-1">
+      <div id="direktori" role="tabpanel" aria-labelledby="tab-semua" tabindex="-1">
         <p id="status" class="status" role="status">Memaparkan {{jumlah}} pautan</p>
 
         <section id="pantas" class="pantas" aria-labelledby="tajuk-pantas" hidden>
@@ -146,8 +148,8 @@
       </div>
     </main>
 
-    <footer class="kaki">
-      <div class="lebar">
+    <footer class="lebar">
+      <div class="kaki">
         <p>
           &copy; <span id="tahun">{{tahun}}</span>
           <strong>Agensi Antidadah Kebangsaan (AADK).</strong> Hak Cipta Terpelihara.
