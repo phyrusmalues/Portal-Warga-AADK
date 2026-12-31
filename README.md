@@ -52,8 +52,10 @@ Sebelum ujian pertama, jalankan `npx playwright install chromium`.
 
 Terdapat dua cara:
 
-1. Hoskan `dist/index.html` di pelayan web, kemudian benamkan alamatnya melalui **Embed > By URL**.
+1. Hoskan `dist/index.html` di pelayan web yang membenarkan iframe, kemudian benamkan alamatnya melalui **Embed > By URL**.
 2. Tampal kandungan `dist/index.html` melalui **Embed > Embed code**.
+
+Aplikasi yang diterbitkan melalui Grok Build tidak boleh dipaparkan dalam iframe di laman lain. Untuk versi itu, letakkan pautan atau butang biasa di Google Sites.
 
 Portal ini telah diuji dalam iframe terhad, tetapi belum diuji dalam Google Sites sendiri. Jika pelayar menyekat `localStorage` di dalam iframe, semua fungsi masih berjalan, tetapi pautan kegemaran dan pilihan tema hilang apabila halaman ditutup. Portal akan memaklumkan perkara ini di bahagian Akses Pantas.
 
@@ -63,6 +65,7 @@ Portal ini telah diuji dalam iframe terhad, tetapi belum diuji dalam Google Site
 |---|---|
 | `src/pautan.json` | Data pautan dan kategori |
 | `index.html` | Rangka halaman dan teks tetap |
+| `public/og.jpg` | Imej pratonton apabila pautan portal dikongsi |
 | `src/gaya.css` | Reka bentuk, warna dan mod gelap |
 | `src/main.ts` | Carian, tab, kegemaran, tema dan jam |
 | `src/storan.ts` | `localStorage` dengan sandaran apabila disekat |
