@@ -1,0 +1,204 @@
+{
+  "pautanTetap": {
+    "dashboardRasmi": "https://www.aadk.gov.my/dashboard-warga-aadk/",
+    "repositoriPtkp": "https://www.aadk.gov.my/repositori-perintah-tetap-ketua-pengarah/",
+    "portalRasmi": "https://www.aadk.gov.my/"
+  },
+  "kategori": [
+    {
+      "id": "perkhidmatan",
+      "tajuk": "Perkhidmatan Dalam Talian",
+      "keterangan": "Sistem operasi, pengurusan, aduan dan sumber ilmu digital AADK",
+      "ikon": "monitor-smartphone",
+      "labelButang": "Buka Sistem",
+      "pautan": [
+        {
+          "id": "myaadk",
+          "tajuk": "Sistem Pengurusan Klien AADK (MyAADK)",
+          "keterangan": "Pengurusan rekod, rawatan, pemulihan dan pemantauan klien AADK secara bersepadu.",
+          "url": "https://myaadk.aadk.gov.my/",
+          "ikon": "user-check"
+        },
+        {
+          "id": "kenderaan",
+          "tajuk": "Sistem Tempahan Kenderaan",
+          "keterangan": "Permohonan dan penjadualan penggunaan kenderaan jabatan untuk tugas rasmi.",
+          "url": "https://kenderaan.aadk.gov.my/",
+          "ikon": "car"
+        },
+        {
+          "id": "etempahan",
+          "tajuk": "Sistem Tempahan Bilik Mesyuarat",
+          "keterangan": "Semakan kekosongan dan tempahan bilik mesyuarat serta fasiliti AADK.",
+          "url": "https://e-tempahan.aadk.gov.my/",
+          "ikon": "calendar-check-2"
+        },
+        {
+          "id": "epeperiksaan",
+          "tajuk": "Sistem Permohonan Peperiksaan Jabatan",
+          "keterangan": "Pendaftaran, semakan jadual dan keputusan peperiksaan perkhidmatan AADK.",
+          "url": "https://epeperiksaan.aadk.gov.my/",
+          "ikon": "graduation-cap"
+        },
+        {
+          "id": "skuad",
+          "tajuk": "SKUAD Antidadah",
+          "keterangan": "Platform sukarelawan, pendaftaran ahli dan aktiviti pencegahan komuniti.",
+          "url": "https://skuad.aadk.gov.my/",
+          "ikon": "shield"
+        },
+        {
+          "id": "jurnal",
+          "tajuk": "Jurnal AADK",
+          "keterangan": "Penerbitan ilmiah, kajian penyelidikan dan artikel berkaitan penagihan dadah.",
+          "url": "https://jurnal.aadk.gov.my/",
+          "ikon": "book-open"
+        },
+        {
+          "id": "edrugnews",
+          "tajuk": "Sistem e-DrugNews",
+          "keterangan": "Keratan akhbar digital, berita semasa dan liputan media berkaitan AADK.",
+          "url": "https://edrugsnews.aadk.gov.my/",
+          "ikon": "newspaper"
+        },
+        {
+          "id": "library",
+          "tajuk": "Pusat Sumber AADK",
+          "keterangan": "Katalog dalam talian (OPAC), bahan rujukan dan perkhidmatan perpustakaan.",
+          "url": "https://library.aadk.gov.my/",
+          "ikon": "library"
+        },
+        {
+          "id": "repository",
+          "tajuk": "Sistem Repositori Digital AADK",
+          "keterangan": "Arkib digital bagi dokumen, kajian, penerbitan dan bahan ilmiah agensi.",
+          "url": "https://repository.aadk.gov.my/",
+          "ikon": "archive"
+        },
+        {
+          "id": "spaict",
+          "tajuk": "Sistem Pengurusan Aduan ICT (SPAICT)",
+          "keterangan": "Meja bantuan dan pelaporan masalah teknikal peralatan serta sistem ICT.",
+          "url": "https://spaict.aadk.gov.my/login",
+          "ikon": "wrench"
+        },
+        {
+          "id": "integriti",
+          "tajuk": "Sistem Aduan Integriti",
+          "keterangan": "Saluran rasmi pelaporan aduan salah laku dan integriti di bawah KDN.",
+          "url": "https://online.moha.gov.my/integriti/public/",
+          "ikon": "scale"
+        },
+        {
+          "id": "hrmis",
+          "tajuk": "Sistem HRMIS",
+          "keterangan": "Sistem Maklumat Pengurusan Sumber Manusia sektor awam Malaysia.",
+          "url": "https://www.eghrmis.gov.my/",
+          "ikon": "id-card"
+        },
+        {
+          "id": "mymesyuarat",
+          "tajuk": "Sistem MyMesyuarat",
+          "keterangan": "Pengurusan agenda, minit mesyuarat dan pemantauan tindakan secara digital.",
+          "url": "https://www.mymesyuarat.gov.my/login",
+          "ikon": "clipboard-list"
+        },
+        {
+          "id": "iras",
+          "tajuk": "Sistem Kehadiran (iRAS)",
+          "keterangan": "Rekod kehadiran harian, cuti dan pemantauan waktu bekerja kakitangan.",
+          "url": "https://iras.moha.gov.my/Account/frmLogin.aspx",
+          "ikon": "clock"
+        },
+        {
+          "id": "ddms",
+          "tajuk": "Sistem Pengurusan Dokumen Digital (DDMS)",
+          "keterangan": "Pengurusan fail, surat-menyurat dan rekod elektronik sektor awam.",
+          "url": "https://ddms.malaysia.gov.my/share/page/",
+          "ikon": "folder-kanban"
+        }
+      ]
+    },
+    {
+      "id": "muat-turun",
+      "tajuk": "Muat Turun",
+      "keterangan": "Borang rasmi, garis panduan, manual pengguna, laporan dan takwim",
+      "ikon": "download-cloud",
+      "labelButang": "Lihat Dokumen",
+      "pautan": [
+        {
+          "id": "borang",
+          "tajuk": "Borang",
+          "keterangan": "Himpunan borang rasmi pentadbiran, kewangan, cuti dan sumber manusia.",
+          "url": "https://www.aadk.gov.my/borang/",
+          "ikon": "file-text"
+        },
+        {
+          "id": "garis-panduan",
+          "tajuk": "Garis Panduan",
+          "keterangan": "Dokumen rujukan garis panduan kerja dan piawaian operasi warga AADK.",
+          "url": "https://www.aadk.gov.my/category/garis-panduan-warga/",
+          "ikon": "book-check"
+        },
+        {
+          "id": "manual-pengguna",
+          "tajuk": "Manual Pengguna",
+          "keterangan": "Panduan langkah demi langkah penggunaan sistem dan aplikasi dalaman.",
+          "url": "https://www.aadk.gov.my/manual-pengguna/",
+          "ikon": "file-question"
+        },
+        {
+          "id": "laporan-warga",
+          "tajuk": "Dokumentasi & Laporan AADK",
+          "keterangan": "Akses kepada laporan tahunan, statistik dan dokumentasi rasmi agensi.",
+          "url": "https://www.aadk.gov.my/category/laporan-warga/",
+          "ikon": "bar-chart-3"
+        },
+        {
+          "id": "takwim-latihan",
+          "tajuk": "Takwim Latihan AADK",
+          "keterangan": "Jadual kursus, bengkel dan program latihan anjuran PLAK bagi tahun semasa.",
+          "url": "https://www.aadk.gov.my/bahagian-dan-unit/pusat-latihan-aadk-plak/takwim-latihan/",
+          "ikon": "calendar-days"
+        }
+      ]
+    },
+    {
+      "id": "kelab",
+      "tajuk": "Kelab & Persatuan",
+      "keterangan": "Kebajikan, sukan, persatuan wanita dan majlis bersama jabatan",
+      "ikon": "users",
+      "labelButang": "Lawati Laman",
+      "pautan": [
+        {
+          "id": "kebajikan-sukan",
+          "tajuk": "Kelab Kebajikan dan Sukan AADK",
+          "keterangan": "Aktiviti riadah, sukan, kebajikan ahli dan program sosial warga AADK.",
+          "url": "https://www.aadk.gov.my/kelab-kebajikan-sukan-aadk/",
+          "ikon": "trophy"
+        },
+        {
+          "id": "puspanita",
+          "tajuk": "Kelab PUSPANITA Cawangan Kecil AADK",
+          "keterangan": "Persatuan Suri dan Anggota Wanita Perkhidmatan Awam Malaysia di AADK.",
+          "url": "https://www.aadk.gov.my/kelab_puspanita_aadk/",
+          "ikon": "flower-2"
+        },
+        {
+          "id": "mbj",
+          "tajuk": "Majlis Bersama Jabatan (MBJ)",
+          "keterangan": "Wadah perbincangan rasmi antara pihak pengurusan dan pekerja AADK.",
+          "url": "https://www.aadk.gov.my/mbj",
+          "ikon": "handshake"
+        },
+        {
+          "id": "persatuan-pegawai",
+          "tajuk": "Persatuan Pegawai Agensi Antidadah Kebangsaan Malaysia",
+          "keterangan": "Mewakili suara, kebajikan dan pembangunan profesionalisme pegawai AADK.",
+          "url": "https://www.aadk.gov.my/persatuan-pegawai-agensi-antidadah-kebangsaan-malaysia/",
+          "ikon": "users-round"
+        }
+      ]
+    }
+  ]
+}

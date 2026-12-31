@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Portal Warga AADK | Agensi Antidadah Kebangsaan</title>
+    <link rel="icon" href="data:," />
+    <script>
+      // Sebelum paparan pertama, supaya mod gelap tidak berkelip putih.
+      ;(function () {
+        var tema
+        try {
+          tema = localStorage.getItem('aadk_theme')
+        } catch (e) {}
+        if (tema !== 'dark' && tema !== 'light') {
+          tema = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.dataset.tema = tema
+      })()
+    </script>
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="langkau" href="#direktori">Langkau ke senarai pautan</a>
+
+    <header class="kepala">
+      <div class="lebar jalur">
+        <a class="jenama" href="{{url:dashboardRasmi}}" target="_blank" rel="noopener noreferrer">
+          <span class="lambang">{{ikon:shield-check}}</span>
+          <span>
+            <strong>Portal Warga AADK</strong>
+            <small>Agensi Antidadah Kebangsaan</small>
+          </span>
+          <span class="sr">(tab baharu)</span>
+        </a>
+        <div class="jam">
+          <time id="masa"></time>
+          <span id="tarikh"></span>
+        </div>
+        <a class="rasmi" href="{{url:dashboardRasmi}}" target="_blank" rel="noopener noreferrer">
+          Dashboard Rasmi {{ikon:arrow-up-right}}<span class="sr">(tab baharu)</span>
+        </a>
+        <button id="tema" class="tema" type="button" aria-label="Tukar ke mod gelap">
+          {{ikon:sun}}{{ikon:moon}}
+        </button>
+      </div>
+
+      <div class="lebar pengenalan">
+        <div>
+          <h1>Selamat Datang ke Portal Warga AADK</h1>
+          <p class="huraian">
+            Pusat capaian pantas bagi semua perkhidmatan dalam talian, repositori pekeliling, borang
+            muat turun, serta kelab dan persatuan bagi seluruh warga kerja Agensi Antidadah
+            Kebangsaan.
+          </p>
+          <ul class="fakta">
+            <li>{{ikon:users}}Akses Sehenti Kakitangan AADK</li>
+            <li>{{ikon:layers}}{{jumlah}} Pautan Aktif</li>
+            <li>{{ikon:star}}Sokongan Kegemaran</li>
+          </ul>
+        </div>
+
+        <section class="ptkp" aria-labelledby="tajuk-ptkp">
+          <p class="ptkp-label">Pilihan Utama</p>
+          <h2 id="tajuk-ptkp">Repositori Perintah Tetap Ketua Pengarah (PTKP)</h2>
+          <p>
+            Rujukan rasmi arahan, perintah tetap, dan prosedur operasi standard (SOP) yang
+            dikeluarkan oleh Ketua Pengarah AADK.
+          </p>
+          <a href="{{url:repositoriPtkp}}" target="_blank" rel="noopener noreferrer">
+            Buka Repositori PTKP {{ikon:arrow-up-right}}<span class="sr">(tab baharu)</span>
+          </a>
+        </section>
+      </div>
+      <div class="songket" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <div class="palang" id="palang">
+        <div class="lebar palang-isi">
+          <div class="carian" role="search">
+            {{ikon:search}}
+            <input
+              id="carian"
+              type="search"
+              placeholder="Cari sistem, borang, atau pautan..."
+              aria-label="Cari sistem, borang, atau pautan"
+              aria-describedby="status"
+              autocomplete="off"
+              spellcheck="false"
+              enterkeyhint="search"
+            />
+            <kbd aria-hidden="true" title="Tekan / untuk mula mencari">/</kbd>
+            <button id="padam-carian" type="button" aria-label="Padam carian" title="Padam carian" hidden>
+              {{ikon:x}}
+            </button>
+          </div>
+          <div class="tab-senarai" role="tablist" aria-label="Kategori pautan">{{tab}}</div>
+        </div>
+      </div>
+
+      <div class="lebar" id="direktori" role="tabpanel" aria-labelledby="tab-semua" tabindex="-1">
+        <p id="status" class="status" role="status">Memaparkan {{jumlah}} pautan</p>
+
+        <section id="pantas" class="pantas" aria-labelledby="tajuk-pantas" hidden>
+          <header>
+            <div>
+              <h2 id="tajuk-pantas">Akses Pantas Saya</h2>
+              <p id="nota-pantas">Pautan kegemaran yang disimpan pada peranti ini</p>
+            </div>
+            <button id="padam-semua" type="button">Padam Semua</button>
+          </header>
+          <ul id="senarai-pantas"></ul>
+        </section>
+
+        {{direktori}}
+
+        <div id="kosong" class="kosong" hidden>
+          {{ikon:search-x}}
+          <h2>Tiada pautan ditemui</h2>
+          <p>Cuba gunakan kata kunci lain atau tetapkan semula penapis carian anda.</p>
+          <button id="tunjuk-semua" type="button">Tunjukkan Semua Pautan</button>
+        </div>
+      </div>
+
+      <div id="makluman" class="makluman">
+        <span id="makluman-teks" role="status"></span>
+        <button id="buat-asal" type="button" hidden>Buat Asal</button>
+      </div>
+    </main>
+
+    <footer class="kaki">
+      <div class="lebar">
+        <p>
+          &copy; <span id="tahun">{{tahun}}</span>
+          <strong>Agensi Antidadah Kebangsaan (AADK).</strong> Hak Cipta Terpelihara.
+        </p>
+        <nav aria-label="Pautan rasmi">
+          <a href="{{url:dashboardRasmi}}" target="_blank" rel="noopener noreferrer">Dashboard Warga<span class="sr"> (tab baharu)</span></a>
+          <a href="{{url:repositoriPtkp}}" target="_blank" rel="noopener noreferrer">Repositori PTKP<span class="sr"> (tab baharu)</span></a>
+          <a href="{{url:portalRasmi}}" target="_blank" rel="noopener noreferrer">Portal Rasmi AADK<span class="sr"> (tab baharu)</span></a>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>
